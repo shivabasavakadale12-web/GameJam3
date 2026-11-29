@@ -338,6 +338,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e8e51d515cc8e10498aa16379661913c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PowerAttackController
+  anticipationDuration: 0.317
 --- !u!1 &7541330457959243408
 GameObject:
   m_ObjectHideFlags: 0
