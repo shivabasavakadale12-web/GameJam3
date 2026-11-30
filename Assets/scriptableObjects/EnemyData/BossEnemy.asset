@@ -19,11 +19,11 @@ MonoBehaviour:
   attack2Range: 2.4
   attack3: 7
   attack3Range: 0
-  counterattackdamage: 9
+  counterattackdamage: 19
   counterattackRange: 2.2
   playerattack1: 3
-  playerpowerattack: 9
-  playersuperpowerattack: 20
+  playerpowerattack: 6
+  playersuperpowerattack: 15
   keepDistance: 2.1
   moveSpeed: 2.12
   runspeed: 2.7
