@@ -7,6 +7,7 @@ public class EnemyHealth : MonoBehaviour, IhealthEnemy
     ClashnRecover clashnRecover;
     PlayerCombat PlayerCombat;
     int currentHealth;
+    public int CurrentHealth => currentHealth;
     const string attack1 = "attack1";
     const string attack2 = "attack2";
     const string superPowerAttack = "superpowerattack";

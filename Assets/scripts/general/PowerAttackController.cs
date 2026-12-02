@@ -35,6 +35,9 @@ public class PowerAttackController : MonoBehaviour
     [SerializeField] float slowMotionScale = 0.25f;
     [SerializeField] float slowMotionDuration = 0.5f;
 
+    const string EnemyRun = "Run";
+    const string EnemyPowerAttack = "PowerAttack";
+
     Camera mc;
     Vector3 originalCameraPosition;
     float originalCameraSize;
@@ -184,7 +187,7 @@ public class PowerAttackController : MonoBehaviour
             )
         );
 
-        animator.SetBool("Run", true);
+        animator.SetBool(EnemyRun, true);
 
         float initialDistance = Mathf.Abs(
             rb.position.x - playerRb.position.x
@@ -232,12 +235,12 @@ public class PowerAttackController : MonoBehaviour
         }
 
         rb.linearVelocity = Vector2.zero;
-        animator.SetBool("Run", false);
+        animator.SetBool(EnemyRun, false);
 
         mc.transform.position = originalCameraPosition;
         mc.orthographicSize = originalCameraSize;
 
-        animator.SetTrigger("PowerAttack");
+        animator.SetTrigger(EnemyPowerAttack);
 
         previousTimeScale = Time.timeScale;
         Time.timeScale = slowMotionScale;

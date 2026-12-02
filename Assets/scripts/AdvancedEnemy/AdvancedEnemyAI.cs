@@ -23,8 +23,10 @@ public class AdvancedEnemyAI : MonoBehaviour, IEnemy
     float reactiontime;
     public BoxCollider2D[] hitbox;
     const string walk = "Walk";
-    const string run = "Run";
+    const string EnemyRun = "Run";
     const string defend = "Defend";
+    const string EnemyPowerAttack = "PowerAttack";
+
     bool hasWalkParam;
     bool hasDefendParam;
     public event Action CounterAttack;
@@ -71,7 +73,7 @@ public class AdvancedEnemyAI : MonoBehaviour, IEnemy
         stopAction = true;
         rb.linearVelocity = Vector2.zero;
         animator.SetBool(walk, false);
-        animator.SetBool(run, false);
+        animator.SetBool(EnemyRun, false);
         Debug.Log("StopFighting called on " + name);
     }
 
@@ -132,7 +134,7 @@ public class AdvancedEnemyAI : MonoBehaviour, IEnemy
         if (distance <= enemyData.attackRange)
         {
             if (hasWalkParam) animator.SetBool(walk, false);
-            animator.SetBool(run, false);
+            animator.SetBool(EnemyRun, false);
 
             rb.linearVelocity = Vector2.zero;
 
@@ -146,7 +148,7 @@ public class AdvancedEnemyAI : MonoBehaviour, IEnemy
 
         else if (distance > enemyData.rundistance)
         {
-            animator.SetBool(run, true);
+            animator.SetBool(EnemyRun, true);
             if (hasWalkParam) animator.SetBool(walk, false);
 
             rb.linearVelocity = direction * runspeed;
@@ -155,7 +157,7 @@ public class AdvancedEnemyAI : MonoBehaviour, IEnemy
         else
         {
             if (hasWalkParam) animator.SetBool(walk, true);
-            animator.SetBool(run, false);
+            animator.SetBool(EnemyRun, false);
 
             rb.linearVelocity = direction * moveSpeed;
         }

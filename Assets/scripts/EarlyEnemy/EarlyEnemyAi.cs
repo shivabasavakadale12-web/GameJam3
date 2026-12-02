@@ -4,8 +4,10 @@ using System;
 public class EarlyEnemyAi : MonoBehaviour, IEnemy
 {
     [SerializeField] EnemyData enemyData;
+    [SerializeField] int powerAttackHealthThreshold = 30;
     Transform playerTransform;
     PlayerCombat playerCombat;
+    EnemyHealth enemyHealth;
     float distance;
     bool ReactTOPlayer = false;
     bool isDefending = false;
@@ -20,6 +22,8 @@ public class EarlyEnemyAi : MonoBehaviour, IEnemy
     bool isMoveing;
     bool isRunning;
     bool isAttacking = false;
+    const string EnemyRun = "Run";
+    const string EnemyPowerAttack = "PowerAttack";
     public Transform EnemyTransform => transform;
     public bool IsDefending => isDefending;
 
@@ -61,7 +65,7 @@ public class EarlyEnemyAi : MonoBehaviour, IEnemy
     {
         rb.linearVelocity = Vector2.zero;
         animator.SetBool("Iswalking", false);
-        animator.SetBool("Isrunning", false);
+        animator.SetBool(EnemyRun, false);
         lockAction = true;
         StopAllCoroutines();
         Debug.Log("StopFighting called on " + name);
@@ -71,6 +75,7 @@ public class EarlyEnemyAi : MonoBehaviour, IEnemy
     {
         playerTransform = GameObject.FindGameObjectWithTag("Player").transform;
         powerAttackController = GetComponent<PowerAttackController>();
+        enemyHealth = GetComponent<EnemyHealth>();
         playerCombat = playerTransform.GetComponent<PlayerCombat>();
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
@@ -177,17 +182,17 @@ public class EarlyEnemyAi : MonoBehaviour, IEnemy
         if (isMoveing)
         {
             animator.SetBool("Iswalking", true);
-            animator.SetBool("Isrunning", false);
+            animator.SetBool(EnemyRun, false);
         }
         else if (isRunning)
         {
-            animator.SetBool("Isrunning", true);
+            animator.SetBool(EnemyRun, true);
             animator.SetBool("Iswalking", false);
         }
         else
         {
             animator.SetBool("Iswalking", false);
-            animator.SetBool("Isrunning", false);
+            animator.SetBool(EnemyRun, false);
         }
 
     }
@@ -230,11 +235,22 @@ public class EarlyEnemyAi : MonoBehaviour, IEnemy
 
         float counterRoll = UnityEngine.Random.Range(0f, 100f);
 
-        if (counterRoll <= enemyData.counterAttackTendency)
+        if (enemyHealth != null &&
+            enemyHealth.CurrentHealth < powerAttackHealthThreshold &&
+            counterRoll <= enemyData.counterAttackTendency)
         {
             isAttacking = true;
             iscounterattack = true;
-            animator.SetTrigger(attack3);
+            CounterAttack?.Invoke();
+
+            // wait for the power attack sequence to finish, then reset flags
+            while (powerAttackController.IsCounterAttackRunning)
+            {
+                yield return null;
+            }
+
+            iscounterattack = false;
+            isAttacking = false;
             yield break;
         }
 
