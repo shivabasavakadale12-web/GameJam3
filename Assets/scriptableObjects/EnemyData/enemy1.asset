@@ -37,7 +37,7 @@ MonoBehaviour:
   defenseTendency: 38
   reactionTime: 0.38
   dodgeTendency: 0
-  superAttackTendency: 100
+  superAttackTendency: 60
   aggression: 45
   counterAttackTendency: 20
   HasSuperPower: 0
